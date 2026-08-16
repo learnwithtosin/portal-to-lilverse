@@ -1,26 +1,41 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+:root{
+  --background:#09090B;
+  --foreground:#FAFAFA;
+
+  --card:#151518;
+
+  --purple:#8B5CF6;
+  --pink:#EC4899;
+  --blue:#38BDF8;
+
+  --border:rgba(255,255,255,.08);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html{
+  scroll-behavior:smooth;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+body{
+  background:var(--background);
+  color:var(--foreground);
+  font-family:var(--font-inter);
+  overflow-x:hidden;
 }
+
+h1,h2,h3,h4{
+  font-family:var(--font-space);
+}
+
+button{
+  cursor:pointer;
+}
+
+@import "../styles/landing.css";
