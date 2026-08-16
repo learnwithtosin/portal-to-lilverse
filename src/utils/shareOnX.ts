@@ -1,8 +1,7 @@
 import { LilIdentity } from "./generateIdentity";
 
 export function shareOnX(identity: LilIdentity) {
-  const text =
-    `I just entered the Lilverse Portal 👁️
+  const text = `👁 I just entered the Lilverse Portal
 
 Lil ID #${identity.id}
 
@@ -10,14 +9,12 @@ Origin: ${identity.origin}
 Aura: ${identity.aura}
 Rank: ${identity.rank}
 
-Ready for the Robinhood Chain free mint.
+Create yours👇
 
-@LilverseHQ`;
+https://portal-to-lilverse.vercel.app`;
 
   window.open(
-    `https://twitter.com/intent/tweet?text=${encodeURIComponent(
-      text
-    )}`,
+    `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`,
     "_blank"
   );
 }

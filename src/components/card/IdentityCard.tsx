@@ -85,12 +85,14 @@ export default function IdentityCard({
                 >
                     <img
                         src={image}
-                        alt=""
+                        crossOrigin="anonymous"
+                        alt="Lil Avatar"
+                        draggable={false}
                         style={{
                             width: 180,
                             height: 180,
-                            borderRadius: "50%",
                             objectFit: "cover",
+                            borderRadius: "50%",
                         }}
                     />
                 </div>

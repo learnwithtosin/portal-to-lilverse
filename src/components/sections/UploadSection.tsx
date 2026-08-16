@@ -5,8 +5,8 @@ import Container from "../common/Container";
 import PortalScanner from "../portal/PortalScanner";
 import IdentityCard from "../card/IdentityCard";
 import RevealSequence from "../portal/RevealSequence";
-import { downloadCard } from "@/utils/downloadCard";
 import { shareOnX } from "@/utils/shareOnX";
+import { toPng } from "html-to-image";
 
 import {
     generateIdentity,
@@ -15,6 +15,7 @@ import {
 
 export default function UploadSection() {
     const inputRef = useRef<HTMLInputElement>(null);
+    const cardRef = useRef<HTMLDivElement>(null);
 
     const [selectedImage, setSelectedImage] = useState<string | null>(null);
     const [fileName, setFileName] = useState("");
@@ -32,12 +33,19 @@ export default function UploadSection() {
 
         if (!file) return;
 
-        setSelectedImage(URL.createObjectURL(file));
-        setFileName(file.name);
+        const reader = new FileReader();
 
-        setLoading(false);
-        setFinished(false);
-        setIdentity(null);
+        reader.onload = () => {
+            setSelectedImage(reader.result as string);
+
+            setFileName(file.name);
+
+            setLoading(false);
+            setFinished(false);
+            setIdentity(null);
+        };
+
+        reader.readAsDataURL(file);
     }
 
     function chooseAnother() {
@@ -62,6 +70,33 @@ export default function UploadSection() {
         }
     }
 
+    async function downloadCard() {
+        if (!cardRef.current || !identity) return;
+
+        try {
+            const dataUrl = await toPng(cardRef.current, {
+                cacheBust: true,
+                pixelRatio: 3,
+                backgroundColor: "#16131d",
+            });
+
+            const link = document.createElement("a");
+
+            link.download = `Lil-ID-${identity.id}.png`;
+
+            link.href = dataUrl;
+
+            document.body.appendChild(link);
+
+            link.click();
+
+            document.body.removeChild(link);
+        } catch (err) {
+            console.error("Download failed:", err);
+            alert("Unable to generate image. Please try again.");
+        }
+    }
+
     function lilify() {
         if (!selectedImage) return;
 
@@ -83,10 +118,11 @@ export default function UploadSection() {
         setTimeout(() => {
             clearInterval(interval);
 
-            setIdentity(generateIdentity());
+            const newIdentity = generateIdentity();
+
+            setIdentity(newIdentity);
 
             setLoading(false);
-
             setFinished(true);
         }, 2800);
     }
@@ -217,10 +253,12 @@ export default function UploadSection() {
                                 textAlign: "center",
                             }}
                         >
-                            <IdentityCard
-                                image={selectedImage}
-                                identity={identity}
-                            />
+                            <div ref={cardRef}>
+                                <IdentityCard
+                                    image={selectedImage!}
+                                    identity={identity}
+                                />
+                            </div>
 
                             <h2
                                 style={{
@@ -257,9 +295,7 @@ export default function UploadSection() {
 
                                 <button
                                     className="primary-btn"
-                                    onClick={() =>
-                                        downloadCard(`lilverse-${identity.id}.png`)
-                                    }
+                                    onClick={downloadCard}
                                 >
                                     Download Lil ID
                                 </button>
