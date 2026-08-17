@@ -137,7 +137,7 @@ export default function UploadSection() {
                     <h2
                         style={{
                             textAlign: "center",
-                            fontSize: "3rem",
+                            fontSize: "clamp(2rem, 6vw, 3rem)",
                         }}
                     >
                         Enter the Portal
@@ -169,7 +169,8 @@ export default function UploadSection() {
                                 display: "flex",
                                 justifyContent: "center",
                                 alignItems: "center",
-                                height: 360,
+                                height: "min(360px, 60vw)",
+                                minHeight: 220,
                                 borderRadius: 28,
                                 border: "2px dashed rgba(255,255,255,.15)",
                                 cursor: "pointer",
@@ -190,8 +191,8 @@ export default function UploadSection() {
                                 src={selectedImage}
                                 alt="Uploaded avatar"
                                 style={{
-                                    width: 320,
-                                    height: 320,
+                                    width: "min(320px, 80vw)",
+                                    height: "min(320px, 80vw)",
                                     objectFit: "cover",
                                     borderRadius: 24,
                                     marginBottom: 20,
@@ -209,10 +210,12 @@ export default function UploadSection() {
 
                             <div
                                 style={{
-                                    display: "flex",
-                                    justifyContent: "center",
-                                    gap: 16,
-                                    flexWrap: "wrap",
+                                    display: "grid",
+                                    gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))",
+                                    gap: 14,
+                                    width: "100%",
+                                    maxWidth: 560,
+                                    margin: "0 auto",
                                 }}
                             >
                                 <button

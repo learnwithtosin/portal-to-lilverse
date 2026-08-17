@@ -38,4 +38,10 @@ button{
   cursor:pointer;
 }
 
+.primary-btn,
+.secondary-btn {
+    padding: 14px 22px;
+    min-height: 48px;
+}
+
 @import "../styles/landing.css";

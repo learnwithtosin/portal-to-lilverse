@@ -24,9 +24,10 @@ export default function IdentityCard({
         <div
             id="identity-card"
             style={{
-                width: 430,
+                width: "100%",
+                maxWidth: 430,
                 margin: "40px auto",
-                padding: 32,
+                padding: "clamp(20px, 4vw, 32px)",
 
                 borderRadius: 30,
 
@@ -89,8 +90,8 @@ export default function IdentityCard({
                         alt="Lil Avatar"
                         draggable={false}
                         style={{
-                            width: 180,
-                            height: 180,
+                            width: "min(180px, 38vw)",
+                            height: "min(180px, 38vw)",
                             objectFit: "cover",
                             borderRadius: "50%",
                         }}
